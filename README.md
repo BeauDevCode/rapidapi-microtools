@@ -145,6 +145,8 @@ Detailed Render settings for all five APIs are in [RENDER_DEPLOYMENT.md](./RENDE
 
 The repo also includes [render.yaml](./render.yaml) as a Render blueprint for creating all five web services from one repository.
 
+Current deployment readiness is tracked in [DEPLOYMENT_STATUS.md](./DEPLOYMENT_STATUS.md).
+
 ## RapidAPI Publishing Checklist
 
 For each API listing:
@@ -157,6 +159,8 @@ For each API listing:
 6. Add request and response examples from [RAPIDAPI_ALL_5_PUBLISHING.md](./RAPIDAPI_ALL_5_PUBLISHING.md).
 7. Configure pricing tiers.
 8. Test every endpoint through RapidAPI before publishing.
+
+Per-listing copy files are available in [rapidapi-listings](./rapidapi-listings/). Replace each base URL placeholder after deploying the matching Render service.
 
 Recommended publishing order:
 
@@ -183,12 +187,14 @@ Pricing can be adjusted after real usage data:
 rapidapi-microtools/
   .github/workflows/tests.yml
   contactverify-api/
+  DEPLOYMENT_STATUS.md
   invoice-receipt-text-parser-api/
   promptshield-ai-safety-api/
   resume-job-match-api/
   seo-content-intelligence-api/
   RAPIDAPI_PUBLISHING.md
   RAPIDAPI_ALL_5_PUBLISHING.md
+  rapidapi-listings/
   RENDER_DEPLOYMENT.md
   render.yaml
   README.md
