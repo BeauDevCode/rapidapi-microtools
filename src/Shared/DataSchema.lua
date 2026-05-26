@@ -52,6 +52,7 @@ function DataSchema.defaultProfile(now)
 			lastSkyCollect = now,
 			lastRunwayCollect = now,
 			lastSlimeCollect = now,
+			lastShieldAt = 0,
 		},
 		transactionLog = {},
 	}

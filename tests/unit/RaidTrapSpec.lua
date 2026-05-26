@@ -39,7 +39,19 @@ function RaidTrapSpec.run()
 	local blocked, reason = RaidService.CanSteal(raider, defender, crop, 8, 151)
 	TestSupport.assertFalse(blocked, "stunned raider blocked")
 	TestSupport.assertEqual(reason, "raider-stunned", "stun block reason")
+
+	local defenderProfile = DataService.GetProfile(defender)
+	defenderProfile.inventory.traps = 1
+	local secondTrapPlaced = TrapService.PlaceTrap(defender, "front")
+	TestSupport.assertTrue(secondTrapPlaced, "place second trap")
+	local trapBlocked, trapReason = RaidService.StealFruitCreature(raider, crop.id, 160, 8)
+	TestSupport.assertFalse(trapBlocked, "armed trap blocks first steal")
+	TestSupport.assertEqual(trapReason, "trap-triggered", "trap block reason")
+	TestSupport.assertTrue(TrapService.IsStunned(raider, 161), "steal attempt stunned raider")
+
+	local stolen, stolenCrop = RaidService.StealFruitCreature(raider, crop.id, 164, 8)
+	TestSupport.assertTrue(stolen, "steal succeeds after stun")
+	TestSupport.assertEqual(stolenCrop.id, crop.id, "stolen crop id")
 end
 
 return RaidTrapSpec
-

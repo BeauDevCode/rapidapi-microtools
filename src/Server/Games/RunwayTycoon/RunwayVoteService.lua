@@ -67,9 +67,30 @@ function RunwayVoteService.ResetRound()
 	}
 end
 
+function RunwayVoteService.GetPublicRound()
+	local entries = {}
+	for userId, entry in pairs(currentRound.entries) do
+		table.insert(entries, {
+			userId = userId,
+			name = entry.player.Name,
+			outfitId = entry.outfitId,
+			votes = entry.votes,
+		})
+	end
+	local voteCount = 0
+	for _ in pairs(currentRound.votes) do
+		voteCount += 1
+	end
+
+	return {
+		id = currentRound.id,
+		entries = entries,
+		voteCount = voteCount,
+	}
+end
+
 function RunwayVoteService._getRound()
 	return currentRound
 end
 
 return RunwayVoteService
-

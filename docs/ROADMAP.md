@@ -2,9 +2,9 @@
 
 ## 24-Hour MVP Polish
 
-- Replace print-based UI with simple ScreenGui panels.
-- Add Studio model placeholders for islands, town lights, arena pads, runway stage, and slime lab.
-- Add better state snapshots after every action.
+- Polish the simple ScreenGui panels for layout, device scaling, and game-specific affordances.
+- Improve script-created Studio placeholders for islands, town lights, arena pads, runway stage, and slime lab.
+- Expand state snapshots with richer public combat, voting, and collection details.
 - Add basic sound placeholders.
 - Run two-player Studio QA for raids, arena matches, and runway voting.
 
@@ -43,4 +43,3 @@
 - Seasonal cosmetics.
 - Friend bonuses that do not create unfair competitive power.
 - Limited-time Sky Orchard raids with capped rewards.
-

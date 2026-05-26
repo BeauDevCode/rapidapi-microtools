@@ -8,6 +8,7 @@ local GameRegistry = require(ReplicatedStorage.GameRegistry)
 
 local DataService = require(script.Parent.Services.DataService)
 local PlayerStateService = require(script.Parent.Services.PlayerStateService)
+local WorldBuilderService = require(script.Parent.Services.WorldBuilderService)
 
 local SkyOrchardService = require(script.Parent.Games.SkyOrchardHeist.SkyOrchardService)
 local NeighborhoodService = require(script.Parent.Games.NightShiftNeighborhood.NeighborhoodService)
@@ -47,6 +48,30 @@ local function sendState(player, gameId, payload)
 	})
 end
 
+local function getServiceState(player, gameId)
+	local service = handlers[gameId]
+	if not service then
+		return nil
+	end
+	if service.GetState then
+		return service.GetState(player)
+	end
+
+	local ok, state = service.HandleAction(player, {
+		action = "state",
+	})
+	if ok then
+		return state
+	end
+	return nil
+end
+
+local function sendFreshState(player, gameId, actionResult)
+	local state = getServiceState(player, gameId) or {}
+	state.lastAction = actionResult
+	sendState(player, gameId, state)
+end
+
 local function handleGameAction(remoteName, player, payload)
 	local ok = limiter:CanCall(player, remoteName, Config.RemoteCooldowns[remoteName])
 	if not ok then
@@ -65,11 +90,22 @@ local function handleGameAction(remoteName, player, payload)
 	local success, result = service.HandleAction(player, payload)
 	if not success then
 		notify(player, tostring(result))
+		sendFreshState(player, gameId, {
+			ok = false,
+			action = type(payload) == "table" and payload.action or "unknown",
+			reason = tostring(result),
+		})
 		return
 	end
 
-	sendState(player, gameId, result)
+	sendFreshState(player, gameId, {
+		ok = true,
+		action = type(payload) == "table" and payload.action or "unknown",
+		detail = type(result) == "table" and "updated" or result,
+	})
 end
+
+WorldBuilderService.BuildStaticWorld()
 
 Players.PlayerAdded:Connect(function(player)
 	local profile = DataService.LoadProfile(player)
@@ -81,6 +117,7 @@ Players.PlayerAdded:Connect(function(player)
 end)
 
 Players.PlayerRemoving:Connect(function(player)
+	SkyOrchardService.ReleasePlayer(player)
 	DataService.ReleaseProfile(player)
 	PlayerStateService.Clear(player)
 end)
@@ -92,7 +129,9 @@ Remotes.SelectGame.OnServerEvent:Connect(function(player, gameId)
 	end
 	local selected, gameConfig = PlayerStateService.SelectGame(player, gameId)
 	if selected then
-		sendState(player, gameId, {
+		sendFreshState(player, gameId, {
+			ok = true,
+			action = "selectGame",
 			selected = gameConfig,
 		})
 	else
@@ -108,9 +147,8 @@ Remotes.RequestState.OnServerEvent:Connect(function(player)
 		})
 		return
 	end
-	local service = handlers[gameId]
-	local ok, state = service.HandleAction(player, { action = "state" })
-	if ok then
+	local state = getServiceState(player, gameId)
+	if state then
 		sendState(player, gameId, state)
 	end
 end)
@@ -122,4 +160,3 @@ for remoteName in pairs(remoteToGame) do
 end
 
 print("[RobloxMoneyGameLab] Server systems ready.")
-

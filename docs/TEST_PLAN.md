@@ -45,10 +45,13 @@ Expected result: all `*Spec` modules print `PASS`.
 - DataStore failures fall back for local testing without crashing player flow.
 - Nil profile states return clean failure reasons instead of throwing.
 
+## Full Studio QA
+
+Use `docs/STUDIO_QA.md` for the complete playtest checklist covering solo flow, two-player raid, trap behavior, voting, pet combat, slime merge, save/load, and security verification.
+
 ## Monetization Test Checklist
 
 - Product IDs are placeholders only.
 - Purchase functions return placeholder responses until real MarketplaceService IDs are configured.
 - Paid boosts should not override server validation.
 - Competitive modes should avoid direct pay-to-win power.
-

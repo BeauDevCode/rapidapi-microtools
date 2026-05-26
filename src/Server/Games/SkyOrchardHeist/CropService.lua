@@ -73,11 +73,12 @@ function CropService.CollectCoins(player, now)
 
 	for _, crop in ipairs(profile.crops) do
 		if crop.stage == "fruit-creature" then
-			local elapsed = now - (crop.lastCollectedAt or crop.plantedAt)
+			local previousCollectAt = crop.lastCollectedAt or crop.plantedAt
+			local elapsed = now - previousCollectAt
 			local ticks = math.floor(elapsed / Config.SkyOrchard.CoinTickSeconds)
 			if ticks > 0 then
 				total += ticks * Config.SkyOrchard.CoinPerFruitTick
-				crop.lastCollectedAt += ticks * Config.SkyOrchard.CoinTickSeconds
+				crop.lastCollectedAt = previousCollectAt + ticks * Config.SkyOrchard.CoinTickSeconds
 			end
 		end
 	end
@@ -89,6 +90,36 @@ function CropService.CollectCoins(player, now)
 	profile.coins += total
 	table.insert(profile.transactionLog, 1, ("+%d coins: sky orchard fruit collection"):format(total))
 	return true, total
+end
+
+function CropService.ApplyShield(player, cropId, now)
+	local profile = DataService.GetProfile(player)
+	if not profile then
+		return false, "missing-profile"
+	end
+
+	now = nowTime(now)
+	local lastShieldAt = profile.timestamps.lastShieldAt or 0
+	if lastShieldAt > 0 and now - lastShieldAt < Config.SkyOrchard.ShieldCooldownSeconds then
+		return false, "shield-cooldown"
+	end
+
+	CropService.RefreshStages(profile, now)
+	for _, crop in ipairs(profile.crops) do
+		if crop.id == cropId then
+			if crop.stage ~= "fruit-creature" then
+				return false, "shield-fruit-only"
+			end
+			crop.shieldUntil = now + Config.SkyOrchard.ShieldSeconds
+			profile.timestamps.lastShieldAt = now
+			return true, {
+				cropId = crop.id,
+				shieldUntil = crop.shieldUntil,
+			}
+		end
+	end
+
+	return false, "crop-not-found"
 end
 
 function CropService.ApplyOfflineProgress(player, now)
@@ -119,4 +150,3 @@ function CropService.ApplyOfflineProgress(player, now)
 end
 
 return CropService
-

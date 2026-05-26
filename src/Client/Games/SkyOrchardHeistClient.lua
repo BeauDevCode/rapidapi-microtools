@@ -19,5 +19,12 @@ function SkyOrchardHeistClient.Steal(cropId)
 	Remotes.SkyOrchardAction:FireServer({ action = "steal", cropId = cropId })
 end
 
-return SkyOrchardHeistClient
+function SkyOrchardHeistClient.PlaceTrap(slotId)
+	Remotes.SkyOrchardAction:FireServer({ action = "placeTrap", slotId = slotId or "front-path" })
+end
 
+function SkyOrchardHeistClient.Shield(cropId)
+	Remotes.SkyOrchardAction:FireServer({ action = "shield", cropId = cropId })
+end
+
+return SkyOrchardHeistClient

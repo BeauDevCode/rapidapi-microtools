@@ -11,6 +11,32 @@ local RankingService = require(script.Parent.RankingService)
 local ArenaService = {}
 local matches = {}
 
+local function publicMatchFor(player)
+	local match = matches[player.UserId]
+	if not match then
+		return nil
+	end
+
+	local combatants = {}
+	for userId, combatant in pairs(match.combatants) do
+		table.insert(combatants, {
+			userId = userId,
+			name = combatant.player.Name,
+			petId = combatant.petId,
+			petName = combatant.petName,
+			hp = combatant.hp,
+			maxHp = combatant.maxHp,
+			abilityReadyAt = combatant.lastAbilityAt + Config.PetArena.AbilityCooldownSeconds,
+		})
+	end
+
+	return {
+		id = match.id,
+		combatants = combatants,
+		winnerUserId = match.winner and match.winner.UserId or nil,
+	}
+end
+
 function ArenaService.StartMatch(playerA, playerB)
 	local petA = PetService.GetActivePet(playerA)
 	local petB = PetService.GetActivePet(playerB)
@@ -86,9 +112,20 @@ function ArenaService.HandleAction(player, payload)
 	elseif payload.action == "hatchEgg" then
 		return PetService.HatchEgg(player)
 	elseif payload.action == "state" then
-		return true, matches[player.UserId]
+		return true, ArenaService.GetState(player)
 	end
 	return false, "unknown-action"
+end
+
+function ArenaService.GetState(player)
+	local profile = DataService.GetProfile(player)
+	return {
+		coins = profile and profile.coins or 0,
+		eggPoints = profile and profile.inventory.eggPoints or 0,
+		rankPoints = profile and profile.inventory.rankPoints or 0,
+		activePet = PetService.GetActivePet(player),
+		match = publicMatchFor(player),
+	}
 end
 
 function ArenaService._getMatches()
@@ -96,4 +133,3 @@ function ArenaService._getMatches()
 end
 
 return ArenaService
-
