@@ -1,6 +1,6 @@
 # RapidAPI Microtools
 
-RapidAPI Microtools is a monorepo of five independent FastAPI MVPs built for developer tools, SaaS products, websites, AI apps, job tools, CRMs, and automation workflows. Each API lives in its own folder, runs independently, exposes OpenAPI docs through FastAPI, and is ready to deploy as a separate web service.
+RapidAPI Microtools is a monorepo of five independent FastAPI MVPs built for developer tools, SaaS products, websites, AI apps, job tools, CRMs, and automation workflows. Built and maintained by BeauDevCode, each API lives in its own folder, runs independently, exposes OpenAPI docs through FastAPI, and is ready to deploy as a separate web service.
 
 These APIs are practical MVPs: stateless, JSON-first, documented, tested, Docker-ready, and designed for RapidAPI listings without paid external API dependencies.
 
