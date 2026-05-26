@@ -143,6 +143,8 @@ Set the Render root directory to the API folder you are deploying, such as `cont
 
 Detailed Render settings for all five APIs are in [RENDER_DEPLOYMENT.md](./RENDER_DEPLOYMENT.md).
 
+The repo also includes [render.yaml](./render.yaml) as a Render blueprint for creating all five web services from one repository.
+
 ## RapidAPI Publishing Checklist
 
 For each API listing:
@@ -152,7 +154,7 @@ For each API listing:
 3. Create a new RapidAPI provider listing.
 4. Paste the API title, short description, long description, category, and tags.
 5. Add each endpoint path and method.
-6. Add request and response examples from [RAPIDAPI_PUBLISHING.md](./RAPIDAPI_PUBLISHING.md).
+6. Add request and response examples from [RAPIDAPI_ALL_5_PUBLISHING.md](./RAPIDAPI_ALL_5_PUBLISHING.md).
 7. Configure pricing tiers.
 8. Test every endpoint through RapidAPI before publishing.
 
@@ -186,7 +188,9 @@ rapidapi-microtools/
   resume-job-match-api/
   seo-content-intelligence-api/
   RAPIDAPI_PUBLISHING.md
+  RAPIDAPI_ALL_5_PUBLISHING.md
   RENDER_DEPLOYMENT.md
+  render.yaml
   README.md
 ```
 
@@ -195,4 +199,3 @@ rapidapi-microtools/
 These are MVP APIs built for helpful automation and developer workflows. They do not guarantee legal, hiring, accounting, SEO, cybersecurity, privacy, or compliance outcomes. Outputs should be treated as structured guidance or preprocessing signals, not final professional advice.
 
 The MVPs do not use paid AI models, do not perform inbox deliverability verification, do not perform OCR, do not guarantee search rankings, and do not make hiring decisions.
-

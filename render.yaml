@@ -1,0 +1,41 @@
+services:
+  - type: web
+    name: contactverify-api
+    runtime: python
+    rootDir: contactverify-api
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+
+  - type: web
+    name: promptshield-ai-safety-api
+    runtime: python
+    rootDir: promptshield-ai-safety-api
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+
+  - type: web
+    name: resume-job-match-api
+    runtime: python
+    rootDir: resume-job-match-api
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+
+  - type: web
+    name: invoice-receipt-text-parser-api
+    runtime: python
+    rootDir: invoice-receipt-text-parser-api
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+
+  - type: web
+    name: seo-content-intelligence-api
+    runtime: python
+    rootDir: seo-content-intelligence-api
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+
