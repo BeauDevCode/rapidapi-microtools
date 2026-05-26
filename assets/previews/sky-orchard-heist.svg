@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+  <title id="title">Sky Orchard Heist Preview</title>
+  <desc id="desc">Floating island, glowing fruit-creature, and raid icon.</desc>
+  <rect width="1280" height="720" fill="#8bd8ff"/>
+  <circle cx="1080" cy="120" r="70" fill="#fff3a3"/>
+  <path d="M160 500 C300 360 520 360 680 500 C540 610 300 630 160 500Z" fill="#55b86a"/>
+  <path d="M260 520 L590 520 L500 650 L350 670Z" fill="#8b5a3c"/>
+  <path d="M360 350 C330 270 420 220 480 280 C560 220 660 290 620 380 C600 450 430 455 360 350Z" fill="#2f8f5b"/>
+  <circle cx="500" cy="350" r="48" fill="#ffd34d" stroke="#fff8bd" stroke-width="10"/>
+  <circle cx="485" cy="340" r="6" fill="#40321f"/>
+  <circle cx="515" cy="340" r="6" fill="#40321f"/>
+  <path d="M485 365 Q500 378 518 365" stroke="#40321f" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M860 320 l110 0 l0 -58 l120 98 l-120 98 l0 -58 l-110 0Z" fill="#ff4e6a"/>
+  <text x="80" y="115" font-family="Arial, sans-serif" font-size="58" font-weight="700" fill="#12324d">Sky Orchard Heist</text>
+  <text x="82" y="175" font-family="Arial, sans-serif" font-size="30" fill="#12324d">Grow, defend, raid, and steal one fruit-creature.</text>
+</svg>
+
