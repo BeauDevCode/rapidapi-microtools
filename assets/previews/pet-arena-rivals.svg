@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+  <title id="title">Pet Arena Rivals Preview</title>
+  <desc id="desc">Two collectible pets facing off in a bright arena.</desc>
+  <rect width="1280" height="720" fill="#f4f7fb"/>
+  <ellipse cx="640" cy="480" rx="480" ry="150" fill="#d2dcff" stroke="#6574d8" stroke-width="12"/>
+  <circle cx="390" cy="410" r="92" fill="#6ee7a8"/>
+  <circle cx="360" cy="390" r="14" fill="#173d2b"/>
+  <circle cx="420" cy="390" r="14" fill="#173d2b"/>
+  <path d="M350 455 Q390 490 435 455" stroke="#173d2b" stroke-width="12" fill="none" stroke-linecap="round"/>
+  <polygon points="300,330 345,260 375,345" fill="#6ee7a8"/>
+  <polygon points="480,330 435,260 405,345" fill="#6ee7a8"/>
+  <circle cx="890" cy="410" r="92" fill="#ff9ecb"/>
+  <circle cx="860" cy="390" r="14" fill="#4d1931"/>
+  <circle cx="920" cy="390" r="14" fill="#4d1931"/>
+  <path d="M845 455 Q890 485 935 455" stroke="#4d1931" stroke-width="12" fill="none" stroke-linecap="round"/>
+  <path d="M620 300 L660 235 L700 300" fill="#ffd447"/>
+  <text x="85" y="110" font-family="Arial, sans-serif" font-size="58" font-weight="700" fill="#24315e">Pet Arena Rivals</text>
+  <text x="88" y="170" font-family="Arial, sans-serif" font-size="30" fill="#45507c">Short pet battles, eggs, ranks, and abilities.</text>
+</svg>
+

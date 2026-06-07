@@ -1,0 +1,52 @@
+{
+  "name": "RobloxMoneyGameLab",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "Shared": {
+        "$path": "src/Shared"
+      },
+      "Remotes": {
+        "$path": "src/ReplicatedStorage/Remotes.lua"
+      },
+      "GameRegistry": {
+        "$path": "src/ReplicatedStorage/GameRegistry.lua"
+      }
+    },
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "Main": {
+        "$path": "src/Server/Main.server.lua"
+      },
+      "Services": {
+        "$path": "src/Server/Services"
+      },
+      "Games": {
+        "$path": "src/Server/Games"
+      }
+    },
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
+        "Main": {
+          "$path": "src/Client/Main.client.lua"
+        },
+        "UI": {
+          "$path": "src/Client/UI"
+        },
+        "Games": {
+          "$path": "src/Client/Games"
+        }
+      }
+    },
+    "ServerStorage": {
+      "$className": "ServerStorage",
+      "Tests": {
+        "$path": "tests"
+      }
+    }
+  }
+}
+
